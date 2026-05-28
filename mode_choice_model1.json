@@ -1,0 +1,9 @@
+{
+    "constant_Drive": 3.7254253348230573,
+    "parking_cost": -2.7349900640424307,
+    "beta_time_Transit": -2.382440289531704,
+    "beta_cost_Transit": -0.8530147153139047,
+    "beta_cost_Carpool": -2.33471111786955,
+    "beta_time_Walk": -0.7699305128538773,
+    "beta_time_Bike": -0.6557166367478805
+}

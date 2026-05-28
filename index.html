@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="utf-8">
+    <title>Mode Choice</title>
+    <meta name="viewport" content="initial-scale=1,maximum-scale=1,user-scalable=no">
+    <link href="https://api.mapbox.com/mapbox-gl-js/v2.11.0/mapbox-gl.css" rel="stylesheet">
+    <script src="https://api.mapbox.com/mapbox-gl-js/v2.11.0/mapbox-gl.js"></script>
+    <style>
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+        }
+
+        #map {
+            width: 100%;
+            flex-grow: 1;
+            height: 100%;
+        }
+
+        #container {
+            display: flex;
+            height: 100%;
+        }
+
+        #sidebar {
+            width: 300px;
+            flex-shrink: 0;
+            height: 100%;
+            padding: 20px;
+            background: #f8f9fa;
+            border-right: 1px solid #ddd;
+        }
+
+        #legend {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9); /* Slight transparency */
+            padding: 8px; /* Reduce padding */
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+            font-family: Arial, sans-serif;
+            font-size: 10px; /* Reduce text size */
+            width: 120px; /* Reduce width */
+    
+            max-height: 400px; /* ⚡ LIMIT HEIGHT */
+            overflow-y: auto; /* Enable scrolling if too many items */
+        }
+
+        /* Reduce spacing for each legend item */
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 2px; /* Reduce gap between items */
+        }
+
+        /* Reduce size of color boxes */
+        .legend-item span {
+            display: inline-block;
+            width: 12px;  /* Smaller width */
+            height: 10px; /* Smaller height */
+            margin-right: 5px; /* Reduce margin */
+            border-radius: 2px;
+            border: 1px solid #ddd;
+        }
+
+
+        button {
+            display: block;
+            margin-top: 10px;
+            padding: 8px;
+            width: 100%;
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 5px;
+            margin-bottom: 10px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Load the mapbox-gl-geocoder plugin. -->
+    <script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.min.js"></script>
+    <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.css" type="text/css">
+
+    <div id="container">
+        <div id="sidebar">
+            <h3>Modify Mode Choice</h3>
+            <button id="Toggle">Toggle</button>
+
+            <label for="driveChange">Parking Cost ($):</label>
+            <input type="number" id="driveChange" value="0" step="1" placeholder="Enter positive or negative value">
+
+            <label for="carpoolChange">Carpool Cost ($):</label>
+            <input type="number" id="carpoolChange" value="0">
+
+            <label for="transitChange">Transit Cost ($):</label>
+            <input type="number" id="transitChange" value="0">
+
+            <label for="commuting"># Commuting/week:</label>
+            <select id="commuting">
+                <option value="r">Random</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6">6</option>
+                <option value="7">7</option>
+            </select>
+
+            <label for="mode">Mode:</label>
+            <select id="mode">
+                <option value="Drive">Drive</option>
+                <option value="Transit">Transit</option>
+                <option value="Carpool">Carpool</option>
+                <option value="Walk">Walk</option>
+                <option value="Bike">Bike</option>
+            </select>
+
+            <button id="applyChanges">Apply Changes</button>
+        </div>
+
+        <div id="map"></div>
+        <!-- Legend for Heatmap -->
+        <div id="legend">
+            <h4>Mode Choice Population</h4>
+            <div class="legend-item"><span style="background:#08306b"></span> 0 - 10</div>
+            <div class="legend-item"><span style="background:#08519c"></span> 10 - 20</div>
+            <div class="legend-item"><span style="background:#2171b5"></span> 20 - 30</div>
+            <div class="legend-item"><span style="background:#4292c6"></span> 30 - 40</div>
+            <div class="legend-item"><span style="background:#6baed6"></span> 40 - 50</div>
+            <div class="legend-item"><span style="background:#9ecae1"></span> 50 - 60</div>
+            <div class="legend-item"><span style="background:#c6dbef"></span> 60 - 70</div>
+            <div class="legend-item"><span style="background:#deebf7"></span> 70 - 80</div>
+            <div class="legend-item"><span style="background:#fee0d2"></span> 80 - 90</div>
+            <div class="legend-item"><span style="background:#fcbba1"></span> 90 - 100</div>
+            <div class="legend-item"><span style="background:#fc9272"></span> 100 - 110</div>
+            <div class="legend-item"><span style="background:#fb6a4a"></span> 110 - 120</div>
+            <div class="legend-item"><span style="background:#ef3b2c"></span> 120 - 130</div>
+            <div class="legend-item"><span style="background:#cb181d"></span> 130 - 140</div>
+            <div class="legend-item"><span style="background:#99000d"></span> 140 - 150</div>
+        </div>
+    </div>
+
+    <script>
+        // Declare global variables
+        let allData = null;
+        let scalingParams = null;
+        let modelParams = null;
+
+        const INITIAL_CENTER = [-79.36315306061024, 43.76892740190836];
+        const INITIAL_ZOOM = 8;
+        mapboxgl.accessToken = 'pk.eyJ1IjoiZWZzdWQxMzcxIiwiYSI6ImNscmU0dXhsZDBpMzIycmw2aTV0aWpvdzcifQ.ISgILshZKNmKM_mbAuJOow';
+        const map = new mapboxgl.Map({
+            container: 'map',
+            style: 'mapbox://styles/mapbox/navigation-day-v1',
+            zoom: INITIAL_ZOOM,
+            center: INITIAL_CENTER,
+            projection: 'globe'
+        });
+
+        // Function to Load JSON Data
+        async function loadJSON(file) {
+            const response = await fetch(file);
+            return response.json();
+        }
+
+        // Add the control to the map.
+        map.addControl(
+            new MapboxGeocoder({
+                accessToken: mapboxgl.accessToken,
+                mapboxgl: mapboxgl
+            })
+        );
+
+
+        // Function to get values from user inputs
+        function getUserInputs() {
+            // Define constants to get user inputs
+            const DRIVE_CHANGE = parseFloat(document.getElementById("driveChange").value);
+            const CARPOOL_CHANGE = parseFloat(document.getElementById("carpoolChange").value);
+            const TRANSIT_CHANGE = parseFloat(document.getElementById("transitChange").value);
+            const COMMUTING = document.getElementById("commuting").value;
+            const MODE = document.getElementById("mode").value;
+
+            // Return the values as an object (optional, for use in another function)
+            return {DRIVE_CHANGE, CARPOOL_CHANGE, TRANSIT_CHANGE, COMMUTING, MODE};
+        }
+ 
+        // Apply the utility function
+        function utilityFunction(params, scaling, data) {
+            const { constant_Drive, parking_cost, beta_time_Transit, beta_cost_Transit, 
+                    beta_cost_Carpool, beta_time_Walk, beta_time_Bike } = params;
+
+            // Scenario values
+            const userInputs = getUserInputs(); // Call the function
+
+            const driveChange = userInputs.DRIVE_CHANGE;
+            const carpoolChange = userInputs.CARPOOL_CHANGE;
+            const transitChange = userInputs.TRANSIT_CHANGE;
+            const commuting = userInputs.COMMUTING;
+
+            // Apply cost changes to all features
+            data.features.forEach(feature => {
+                const properties = feature.properties;
+
+                // if (`COST_categ_${commuting}` in properties) {
+                properties[`COST_categ_${commuting}`] += driveChange;
+                // }
+
+                // if (`travel_cost_Carpool_${commuting}` in properties) {
+                properties[`travel_cost_Carpool_${commuting}`] += (0.5 * driveChange) + carpoolChange;
+                //}
+
+                // if (`travel_cost_Transit_${commuting}` in properties) {
+                properties[`travel_cost_Transit_${commuting}`] += transitChange;
+                //}
+            });
+
+            const scalingDict = {};
+            scaling.forEach(param => {
+                scalingDict[param.Column] = { Mean: param.Mean, Std: param.Std };
+            });
+
+            const listChange = ['COST_categ', 'travel_cost_Carpool', 'travel_cost_Transit'];
+
+            // Apply scaling transformation: (value - mean) / std
+            data.features.forEach(feature => {
+                const properties = feature.properties;
+
+                Object.keys(scalingDict).forEach(column => {
+                    // if (properties[column] !== undefined && scalingDict[column].Std !== 0) {
+                    if (listChange.includes(column)) {
+                        properties[`${column}_${commuting}`] = (properties[`${column}_${commuting}`] - scalingDict[column].Mean) / scalingDict[column].Std;
+                    } else {
+                        properties[column] = (properties[column] - scalingDict[column].Mean) / scalingDict[column].Std;
+                    }
+                    // }
+                });
+            })
+
+
+            data.features.forEach(feature => {
+                const properties = feature.properties;
+
+                properties["Drive_Utility"] = constant_Drive + parking_cost * properties[`COST_categ_${commuting}`];
+                properties["Transit_Utility"] = beta_time_Transit * properties["Travel_Time_Transit_(min)"] + beta_cost_Transit * properties[`travel_cost_Transit_${commuting}`];
+                properties["Carpool_Utility"] = beta_cost_Carpool * properties[`travel_cost_Carpool_${commuting}`];
+                properties["Walk_Utility"] = beta_time_Walk * properties["Travel_Time_Walk_(min)"];
+                properties["Bike_Utility"] = beta_time_Bike * properties["Travel_Time_Bike_(min)"];
+
+                // Stabilize utilities
+                const maxUtility = Math.max(properties["Drive_Utility"], properties["Transit_Utility"], 
+                                            properties["Carpool_Utility"], properties["Walk_Utility"], properties["Bike_Utility"]);
+                properties["Drive_Utility"] -= maxUtility;
+                properties["Transit_Utility"] -= maxUtility;
+                properties["Carpool_Utility"] -= maxUtility;
+                properties["Walk_Utility"] -= maxUtility;
+                properties["Bike_Utility"] -= maxUtility;
+
+                // Calculate exponential utilities
+                properties["Exp_Drive_Utility"] = Math.exp(properties["Drive_Utility"]);
+                properties["Exp_Transit_Utility"] = Math.exp(properties["Transit_Utility"]);
+                properties["Exp_Carpool_Utility"] = Math.exp(properties["Carpool_Utility"]);
+                properties["Exp_Walk_Utility"] = Math.exp(properties["Walk_Utility"]);
+                properties["Exp_Bike_Utility"] = Math.exp(properties["Bike_Utility"]);
+
+                // Calculate probabilities
+                const denominator = properties["Exp_Drive_Utility"] + properties["Exp_Transit_Utility"] + 
+                                    properties["Exp_Carpool_Utility"] + properties["Exp_Walk_Utility"] + properties["Exp_Bike_Utility"];
+
+                properties["Drive_Probability"] = properties["Exp_Drive_Utility"] / denominator;
+                properties["Transit_Probability"] = properties["Exp_Transit_Utility"] / denominator;
+                properties["Carpool_Probability"] = properties["Exp_Carpool_Utility"] / denominator;
+                properties["Walk_Probability"] = properties["Exp_Walk_Utility"] / denominator;
+                properties["Bike_Probability"] = properties["Exp_Bike_Utility"] / denominator;
+
+                // Calculate population
+                properties["Drive_Pop"] = properties["Drive_Probability"] * properties["Staff_pop"];
+                properties["Transit_Pop"] = properties["Transit_Probability"] * properties["Staff_pop"];
+                properties["Carpool_Pop"] = properties["Carpool_Probability"] * properties["Staff_pop"];
+                properties["Walk_Pop"] = properties["Walk_Probability"] * properties["Staff_pop"];
+                properties["Bike_Pop"] = properties["Bike_Probability"] * properties["Staff_pop"];
+            });
+
+            return data;
+        }    
+
+        // Add a single point marker with a popup label
+        const nyghMarker = new mapboxgl.Marker({ color: '#FF5722' })
+        .setLngLat([-79.36315306061024, 43.76892740190836])
+        .setPopup(new mapboxgl.Popup({ offset: 25 }).setText("NYGH"))
+        .addTo(map);        
+
+        map.on('load', async () => {
+            // Set the default atmosphere style
+            map.setFog({});
+
+            // **Ensure the property exists in GeoJSON**
+            // const userInputs = getUserInputs(); // Call the function
+                   // calculate the data
+            // const fs = require('fs');
+
+
+            [allData, scalingParams, modelParams] = await Promise.all([
+                loadJSON("filtered_postal100_cleaned_final_updated_with_staff.geojson"),
+                loadJSON("scaling_params1.json"),
+                loadJSON("mode_choice_model1.json")
+            ]);
+
+
+
+            // // Function to get values from user inputs
+            // function getUserInputs() {
+            //     // Define constants to get user inputs
+            //     const DRIVE_CHANGE = parseFloat(document.getElementById("driveChange").value);
+            //     const CARPOOL_CHANGE = parseFloat(document.getElementById("carpoolChange").value);
+            //     const TRANSIT_CHANGE = parseFloat(document.getElementById("transitChange").value);
+            //     const COMMUTING = document.getElementById("commuting").value;
+            //     const MODE = document.getElementById("mode").value;
+
+            //     // Return the values as an object (optional, for use in another function)
+            //     return {DRIVE_CHANGE, CARPOOL_CHANGE, TRANSIT_CHANGE, COMMUTING, MODE};
+            // }           
+
+            // Scenario values
+            const userInputs = getUserInputs(); // Call the function
+
+            // const driveChange = userInputs.DRIVE_CHANGE;
+            // const carpoolChange = userInputs.CARPOOL_CHANGE;
+            // const transitChange = userInputs.TRANSIT_CHANGE;
+            // const commuting = userInputs.COMMUTING;
+
+            // // Apply cost changes to all features
+            // allData.features.forEach(feature => {
+            //     const properties = feature.properties;
+
+            //     // if (`COST_categ_${commuting}` in properties) {
+            //     properties[`COST_categ_${commuting}`] += driveChange;
+            //     // }
+
+            //     // if (`travel_cost_Carpool_${commuting}` in properties) {
+            //     properties[`travel_cost_Carpool_${commuting}`] += (0.5 * driveChange) + carpoolChange;
+            //     //}
+
+            //     // if (`travel_cost_Transit_${commuting}` in properties) {
+            //     properties[`travel_cost_Transit_${commuting}`] += transitChange;
+            //     //}
+            // });
+
+            // Convert scaling parameters into a dictionary for easy lookup
+            // const scalingDict = {};
+            // scalingParams.forEach(param => {
+            //     scalingDict[param.Column] = { Mean: param.Mean, Std: param.Std };
+            // });
+
+            // const listChange = ['COST_categ', 'travel_cost_Carpool', 'travel_cost_Transit'];
+
+            // // Apply scaling transformation: (value - mean) / std
+            // allData.features.forEach(feature => {
+            //     const properties = feature.properties;
+
+            //     Object.keys(scalingDict).forEach(column => {
+            //         // if (properties[column] !== undefined && scalingDict[column].Std !== 0) {
+            //         if (listChange.includes(column)) {
+            //             properties[`${column}_${commuting}`] = (properties[`${column}_${commuting}`] - scalingDict[column].Mean) / scalingDict[column].Std;
+            //         } else {
+            //             properties[column] = (properties[column] - scalingDict[column].Mean) / scalingDict[column].Std;
+            //         }
+            //         // }
+            //     });
+            // })
+
+
+            // Apply the utility function
+            allData = utilityFunction(modelParams, scalingParams, allData);
+
+            // Save the updated GeoJSON file
+            // const updatedGeojsonPath = "filtered_postal100_cleaned_final_updated_with_staff.geojson";
+            // fs.writeFileSync(updatedGeojsonPath, JSON.stringify(allData, null, 2));
+
+            // Add a source for the postal code boundaries (GeoJSON)
+            map.addSource('borough-boundary', {
+                type: 'geojson',
+                data: allData, // Replace with the path to your GeoJSON file for postal boundaries
+                promoteId: `${userInputs.MODE}_Pop`
+            });
+            
+            // Add a source for the centroid points (GeoJSON)
+            map.addSource('centroid-points', {
+                type: 'geojson',
+                data: 'filtered_points_codes.geojson' // Replace with the path to your GeoJSON file for centroid points
+            });
+            'borough-boundaries-fill'
+            // Add a layer to display the boundaries as a fill
+            map.addLayer({
+                id: 'borough-boundaries-fill',
+                type: 'fill',
+                source: 'borough-boundary',
+                paint: {
+                    'fill-color': [
+                        'case',
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 10],   '#08306b',  // Blue (0–50)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 20],  '#08519c',  // Light Blue (50–100)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 30],  '#2171b5',  // Yellow (100–150)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 40],  '#4292c6',  // Orange (150–200)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 50],  '#6baed6',  // Red (200–250)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 60],   '#9ecae1',  // Blue (0–50)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 70],  '#c6dbef',  // Light Blue (50–100)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 80],  '#deebf7',  // Yellow (100–150)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 90],  '#fee0d2',  // Orange (150–200)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 100],  '#fcbba1',  // Orange (150–200)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 110],  '#fc9272',  // Red (200–250)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 120],   '#fb6a4a',  // Blue (0–50)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 130],  '#ef3b2c',  // Light Blue (50–100)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 140],  '#cb181d',  // Yellow (100–150)
+                        ['<', ['get', `${userInputs.MODE}_Pop`], 150],  '#99000d',  // Orange (150–200)
+                        'steelblue'  // fallback color
+                    ],
+                    'fill-opacity': [
+                        'case',
+                        ['boolean', ['feature-state', 'hover'], false],
+                        0.99,   // On hover
+                        0.99    // Default
+                    ]
+                },
+                layout: {
+                    visibility: 'visible'
+                }
+            });
+
+            // Add a layer to display the boundary lines
+            map.addLayer({
+                id: 'borough-boundaries-line',
+                type: 'line',
+                source: 'borough-boundary',
+                paint: {
+                    'line-color': 'white',
+                    'line-width': 1,
+                    'line-opacity': 0.3
+                },
+                layout: {
+                    visibility: 'visible'
+                }
+            });
+
+            // Add a layer to display the centroid points as circles
+            map.addLayer({
+                id: 'centroid-points-layer',
+                type: 'circle',
+                source: 'centroid-points',
+                paint: {
+                    'circle-radius': 2,
+                    'circle-color': '#FF5722',
+                    'circle-stroke-width': 1,
+                    'circle-stroke-color': '#FFFFFF'
+                },
+                layout: {
+                    visibility: 'visible'
+                }
+            });
+
+            // Add popups to display centroid information when a point is clicked
+            map.on('click', 'centroid-points-layer', (e) => {
+                const coordinates = e.features[0].geometry.coordinates.slice();
+                const properties = e.features[0].properties;
+
+                new mapboxgl.Popup()
+                    .setLngLat(coordinates)
+                    .setHTML(
+                        `<strong>PRNAME:</strong> ${properties.PRNAME}<br>
+                        <strong>Section:</strong> ${properties.Section}<br>
+                        <strong>BEVs:</strong> ${properties.BEVs}<br>
+                        <strong>PHEVs:</strong> ${properties.PHEVs}`
+                    )
+                    .addTo(map);
+            });
+
+            // Change the cursor to a pointer when hovering over points
+            map.on('mouseenter', 'centroid-points-layer', () => {
+                map.getCanvas().style.cursor = 'pointer';
+            });
+
+            // Change it back to the default when it's not hovering
+            map.on('mouseleave', 'centroid-points-layer', () => {
+                map.getCanvas().style.cursor = '';
+            });
+
+            // Toggle visibility of the layers
+            document.querySelector('#Toggle').addEventListener('click', () => {
+                const isVisible = map.getLayoutProperty('borough-boundaries-fill', 'visibility') === 'visible';
+                if (isVisible) {
+                    map.setLayoutProperty('borough-boundaries-fill', 'visibility', 'none');
+                    map.setLayoutProperty('borough-boundaries-line', 'visibility', 'none');
+                    map.setLayoutProperty('centroid-points-layer', 'visibility', 'none');
+                } else {
+                    map.setLayoutProperty('borough-boundaries-fill', 'visibility', 'visible');
+                    map.setLayoutProperty('borough-boundaries-line', 'visibility', 'visible');
+                    map.setLayoutProperty('centroid-points-layer', 'visibility', 'visible');
+                }
+            });
+
+            // Interaction logic for hover effect
+            let hoveredStateId = null;
+
+            map.on('mousemove', 'borough-boundaries-fill', (e) => {
+                if (e.features.length > 0) {
+                    if (hoveredStateId !== null) {
+                        map.setFeatureState(
+                            { source: 'borough-boundary', id: hoveredStateId },
+                            { hover: false }
+                        );
+                    }
+                    hoveredStateId = e.features[0].id;
+                    map.setFeatureState(
+                        { source: 'borough-boundary', id: hoveredStateId },
+                        { hover: true }
+                    );
+                }
+            });
+
+            map.on('mouseleave', 'borough-boundaries-fill', () => {
+                if (hoveredStateId !== null) {
+                    map.setFeatureState(
+                        { source: 'borough-boundary', id: hoveredStateId },
+                        { hover: false }
+                    );
+                }
+                hoveredStateId = null;
+            });
+        });
+
+        // **Update polygon colors dynamically when selection changes**
+        document.getElementById("applyChanges").addEventListener('click', () => {
+            // **Ensure the property exists in GeoJSON**
+            const userInputs = getUserInputs(); // Call the function
+
+            // const selectedValue = document.getElementById('modeRange').value;
+            // const predictedModeKey = `Predicted Mode (${selectedValue})`;
+            allData = utilityFunction(modelParams, scalingParams, allData);
+
+            // Update the Map Source
+            map.getSource('borough-boundary').setData(allData);
+
+            map.setPaintProperty('borough-boundaries-fill', 'fill-color', [
+                'case',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 10],  '#08306b',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 20],  '#08519c',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 30],  '#2171b5',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 40],  '#4292c6',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 50],  '#6baed6',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 60],  '#9ecae1',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 70],  '#c6dbef',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 80],  '#deebf7',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 90],  '#fee0d2',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 100], '#fcbba1',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 110], '#fc9272',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 120], '#fb6a4a',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 130], '#ef3b2c',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 140], '#cb181d',
+                ['<', ['get', `${userInputs.MODE}_Pop`], 150], '#99000d',
+                'steelblue'  // fallback color
+            ]);
+        });
+    </script>
+</body>
+

@@ -1,0 +1,37 @@
+[
+    {
+        "Column": "Travel_Time_Drive_(min)",
+        "Mean": 21.503937007874015,
+        "Std": 11.754010120665972
+    },
+    {
+        "Column": "COST_categ",
+        "Mean": 205.98425196850394,
+        "Std": 106.17827159646735
+    },
+    {
+        "Column": "Travel_Time_Transit_(min)",
+        "Mean": 74.13385826771653,
+        "Std": 41.286910836950916
+    },
+    {
+        "Column": "travel_cost_Transit",
+        "Mean": 113.63149606299211,
+        "Std": 34.289880345395915
+    },
+    {
+        "Column": "travel_cost_Carpool",
+        "Mean": 102.99212598425197,
+        "Std": 53.089136298233676
+    },
+    {
+        "Column": "Travel_Time_Walk_(min)",
+        "Mean": 254.49606299212599,
+        "Std": 223.37952266360875
+    },
+    {
+        "Column": "Travel_Time_Bike_(min)",
+        "Mean": 74.7007874015748,
+        "Std": 68.29073277960627
+    }
+]

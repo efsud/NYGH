@@ -1,0 +1,1379 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:OGC:1.3:CRS84"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 1,
+        "Section": "L1J",
+        "BEVs": "78",
+        "PHEVs": "49",
+        "Centroid_Latitude": 43.88591437570159,
+        "Centroid_Longitude": -78.87793473311444
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.87793473311444,
+          43.88591437570159
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 66,
+        "Section": "K9A",
+        "BEVs": "80",
+        "PHEVs": "60",
+        "Centroid_Latitude": 44.0049600694917,
+        "Centroid_Longitude": -78.18542403040142
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.18542403040142,
+          44.0049600694917
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 88,
+        "Section": "L1C",
+        "BEVs": "174",
+        "PHEVs": "71",
+        "Centroid_Latitude": 43.960023648723315,
+        "Centroid_Longitude": -78.71294261124562
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.71294261124562,
+          43.960023648723315
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 106,
+        "Section": "L1K",
+        "BEVs": "149",
+        "PHEVs": "59",
+        "Centroid_Latitude": 43.93636323611382,
+        "Centroid_Longitude": -78.84415995312376
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.84415995312376,
+          43.93636323611382
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 107,
+        "Section": "L1L",
+        "BEVs": "67",
+        "PHEVs": "27",
+        "Centroid_Latitude": 43.97629167460491,
+        "Centroid_Longitude": -78.91822543535147
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.91822543535147,
+          43.97629167460491
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 108,
+        "Section": "L1M",
+        "BEVs": "106",
+        "PHEVs": "50",
+        "Centroid_Latitude": 43.94974365968375,
+        "Centroid_Longitude": -78.97204727739589
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.97204727739589,
+          43.94974365968375
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 122,
+        "Section": "M1P",
+        "BEVs": "74",
+        "PHEVs": "34",
+        "Centroid_Latitude": 43.76219418354858,
+        "Centroid_Longitude": -79.27006683505597
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.27006683505597,
+          43.76219418354858
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 124,
+        "Section": "M6C",
+        "BEVs": "134",
+        "PHEVs": "51",
+        "Centroid_Latitude": 43.691617188789316,
+        "Centroid_Longitude": -79.43117428141076
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.43117428141076,
+          43.691617188789316
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 125,
+        "Section": "M6E",
+        "BEVs": "71",
+        "PHEVs": "28",
+        "Centroid_Latitude": 43.68864605073632,
+        "Centroid_Longitude": -79.4506080251938
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4506080251938,
+          43.68864605073632
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 143,
+        "Section": "L3R",
+        "BEVs": "521",
+        "PHEVs": "196",
+        "Centroid_Latitude": 43.8562314740157,
+        "Centroid_Longitude": -79.32337557592993
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.32337557592993,
+          43.8562314740157
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 145,
+        "Section": "L3T",
+        "BEVs": "333",
+        "PHEVs": "126",
+        "Centroid_Latitude": 43.82402894149847,
+        "Centroid_Longitude": -79.38910084339425
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.38910084339425,
+          43.82402894149847
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 147,
+        "Section": "L3Y",
+        "BEVs": "211",
+        "PHEVs": "143",
+        "Centroid_Latitude": 44.064903558284826,
+        "Centroid_Longitude": -79.45019495045642
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.45019495045642,
+          44.064903558284826
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 148,
+        "Section": "L3Z",
+        "BEVs": "230",
+        "PHEVs": "76",
+        "Centroid_Latitude": 44.129536229771546,
+        "Centroid_Longitude": -79.61148458419702
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.61148458419702,
+          44.129536229771546
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 150,
+        "Section": "L4H",
+        "BEVs": "557",
+        "PHEVs": "146",
+        "Centroid_Latitude": 43.818239682815076,
+        "Centroid_Longitude": -79.62937990961886
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.62937990961886,
+          43.818239682815076
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 151,
+        "Section": "L4J",
+        "BEVs": "472",
+        "PHEVs": "192",
+        "Centroid_Latitude": 43.81483615057522,
+        "Centroid_Longitude": -79.45452222924008
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.45452222924008,
+          43.81483615057522
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 154,
+        "Section": "L4M",
+        "BEVs": "154",
+        "PHEVs": "74",
+        "Centroid_Latitude": 44.46785852692715,
+        "Centroid_Longitude": -79.70833473966397
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.70833473966397,
+          44.46785852692715
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 155,
+        "Section": "L4P",
+        "BEVs": "114",
+        "PHEVs": "52",
+        "Centroid_Latitude": 44.32996108014912,
+        "Centroid_Longitude": -79.43693577110608
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.43693577110608,
+          44.32996108014912
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 161,
+        "Section": "M4M",
+        "BEVs": "112",
+        "PHEVs": "72",
+        "Centroid_Latitude": 43.65289466752656,
+        "Centroid_Longitude": -79.33710540061877
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.33710540061877,
+          43.65289466752656
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 163,
+        "Section": "M6M",
+        "BEVs": "38",
+        "PHEVs": "28",
+        "Centroid_Latitude": 43.69391636550028,
+        "Centroid_Longitude": -79.48529261591611
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.48529261591611,
+          43.69391636550028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 171,
+        "Section": "M4C",
+        "BEVs": "90",
+        "PHEVs": "66",
+        "Centroid_Latitude": 43.69128149636877,
+        "Centroid_Longitude": -79.3112745407037
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.3112745407037,
+          43.69128149636877
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 172,
+        "Section": "L5W",
+        "BEVs": "175",
+        "PHEVs": "39",
+        "Centroid_Latitude": 43.63686379906183,
+        "Centroid_Longitude": -79.70639164285423
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.70639164285423,
+          43.63686379906183
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 184,
+        "Section": "L5B",
+        "BEVs": "218",
+        "PHEVs": "106",
+        "Centroid_Latitude": 43.578443631624864,
+        "Centroid_Longitude": -79.63127681898452
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.63127681898452,
+          43.578443631624864
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 195,
+        "Section": "M1S",
+        "BEVs": "94",
+        "PHEVs": "42",
+        "Centroid_Latitude": 43.79376812825739,
+        "Centroid_Longitude": -79.26544142000513
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.26544142000513,
+          43.79376812825739
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 196,
+        "Section": "M1T",
+        "BEVs": "57",
+        "PHEVs": "25",
+        "Centroid_Latitude": 43.78126243884904,
+        "Centroid_Longitude": -79.30370253841726
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.30370253841726,
+          43.78126243884904
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 198,
+        "Section": "M2J",
+        "BEVs": "218",
+        "PHEVs": "91",
+        "Centroid_Latitude": 43.78032124867774,
+        "Centroid_Longitude": -79.34761097073385
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.34761097073385,
+          43.78032124867774
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 199,
+        "Section": "M2M",
+        "BEVs": "139",
+        "PHEVs": "46",
+        "Centroid_Latitude": 43.79112233117035,
+        "Centroid_Longitude": -79.41094757322122
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.41094757322122,
+          43.79112233117035
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 206,
+        "Section": "L9T",
+        "BEVs": "632",
+        "PHEVs": "220",
+        "Centroid_Latitude": 43.511832532450754,
+        "Centroid_Longitude": -79.88745911900247
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.88745911900247,
+          43.511832532450754
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 210,
+        "Section": "M1B",
+        "BEVs": "176",
+        "PHEVs": "119",
+        "Centroid_Latitude": 43.81860023528514,
+        "Centroid_Longitude": -79.19168793639139
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.19168793639139,
+          43.81860023528514
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 211,
+        "Section": "M1E",
+        "BEVs": "95",
+        "PHEVs": "66",
+        "Centroid_Latitude": 43.76710131425068,
+        "Centroid_Longitude": -79.18560848044001
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.18560848044001,
+          43.76710131425068
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 212,
+        "Section": "M1G",
+        "BEVs": "33",
+        "PHEVs": "22",
+        "Centroid_Latitude": 43.77253007533077,
+        "Centroid_Longitude": -79.216742939334
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.216742939334,
+          43.77253007533077
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 213,
+        "Section": "M1J",
+        "BEVs": "45",
+        "PHEVs": "19",
+        "Centroid_Latitude": 43.7462033019157,
+        "Centroid_Longitude": -79.23198268875257
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.23198268875257,
+          43.7462033019157
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 214,
+        "Section": "M1M",
+        "BEVs": "78",
+        "PHEVs": "34",
+        "Centroid_Latitude": 43.72482721477963,
+        "Centroid_Longitude": -79.23130477096365
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.23130477096365,
+          43.72482721477963
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 215,
+        "Section": "M2K",
+        "BEVs": "118",
+        "PHEVs": "50",
+        "Centroid_Latitude": 43.77961157664145,
+        "Centroid_Longitude": -79.38088250857656
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.38088250857656,
+          43.77961157664145
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 223,
+        "Section": "L4B",
+        "BEVs": "503",
+        "PHEVs": "149",
+        "Centroid_Latitude": 43.857731733415555,
+        "Centroid_Longitude": -79.39902843785819
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.39902843785819,
+          43.857731733415555
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 228,
+        "Section": "M4P",
+        "BEVs": "99",
+        "PHEVs": "46",
+        "Centroid_Latitude": 43.71373185297026,
+        "Centroid_Longitude": -79.38846315613499
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.38846315613499,
+          43.71373185297026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 232,
+        "Section": "L6A",
+        "BEVs": "610",
+        "PHEVs": "155",
+        "Centroid_Latitude": 43.87686869350125,
+        "Centroid_Longitude": -79.51076001379477
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.51076001379477,
+          43.87686869350125
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 234,
+        "Section": "M6S",
+        "BEVs": "187",
+        "PHEVs": "106",
+        "Centroid_Latitude": 43.648859490132956,
+        "Centroid_Longitude": -79.47684863742333
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.47684863742333,
+          43.648859490132956
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 239,
+        "Section": "M4E",
+        "BEVs": "128",
+        "PHEVs": "82",
+        "Centroid_Latitude": 43.67779458964652,
+        "Centroid_Longitude": -79.29445241190834
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.29445241190834,
+          43.67779458964652
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 240,
+        "Section": "M4G",
+        "BEVs": "195",
+        "PHEVs": "81",
+        "Centroid_Latitude": 43.712035848474,
+        "Centroid_Longitude": -79.36445923380603
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.36445923380603,
+          43.712035848474
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 242,
+        "Section": "L6B",
+        "BEVs": "303",
+        "PHEVs": "65",
+        "Centroid_Latitude": 43.88251789162139,
+        "Centroid_Longitude": -79.20960745563266
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.20960745563266,
+          43.88251789162139
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 244,
+        "Section": "L6Y",
+        "BEVs": "463",
+        "PHEVs": "142",
+        "Centroid_Latitude": 43.64568929296738,
+        "Centroid_Longitude": -79.77191440359535
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.77191440359535,
+          43.64568929296738
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 246,
+        "Section": "L7A",
+        "BEVs": "362",
+        "PHEVs": "118",
+        "Centroid_Latitude": 43.6898088533516,
+        "Centroid_Longitude": -79.84054906648156
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.84054906648156,
+          43.6898088533516
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 258,
+        "Section": "M1W",
+        "BEVs": "92",
+        "PHEVs": "43",
+        "Centroid_Latitude": 43.801497044505695,
+        "Centroid_Longitude": -79.32144081831743
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.32144081831743,
+          43.801497044505695
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 259,
+        "Section": "M1X",
+        "BEVs": "58",
+        "PHEVs": "18",
+        "Centroid_Latitude": 43.82717443300871,
+        "Centroid_Longitude": -79.23118820915012
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.23118820915012,
+          43.82717443300871
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 260,
+        "Section": "M2H",
+        "BEVs": "86",
+        "PHEVs": "40",
+        "Centroid_Latitude": 43.801625967430915,
+        "Centroid_Longitude": -79.35777281256348
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.35777281256348,
+          43.801625967430915
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 261,
+        "Section": "M2N",
+        "BEVs": "407",
+        "PHEVs": "186",
+        "Centroid_Latitude": 43.76731700977533,
+        "Centroid_Longitude": -79.4108841678971
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4108841678971,
+          43.76731700977533
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 268,
+        "Section": "L4E",
+        "BEVs": "516",
+        "PHEVs": "182",
+        "Centroid_Latitude": 43.93556937271028,
+        "Centroid_Longitude": -79.43121551196919
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.43121551196919,
+          43.93556937271028
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 269,
+        "Section": "L4G",
+        "BEVs": "495",
+        "PHEVs": "214",
+        "Centroid_Latitude": 43.99618624081467,
+        "Centroid_Longitude": -79.44731481352642
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.44731481352642,
+          43.99618624081467
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 278,
+        "Section": "M3C",
+        "BEVs": "114",
+        "PHEVs": "36",
+        "Centroid_Latitude": 43.72507765691489,
+        "Centroid_Longitude": -79.34533833170657
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.34533833170657,
+          43.72507765691489
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 280,
+        "Section": "M9M",
+        "BEVs": "30",
+        "PHEVs": "10",
+        "Centroid_Latitude": 43.73718224868619,
+        "Centroid_Longitude": -79.54035247849929
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.54035247849929,
+          43.73718224868619
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 283,
+        "Section": "M3B",
+        "BEVs": "191",
+        "PHEVs": "58",
+        "Centroid_Latitude": 43.74451653539039,
+        "Centroid_Longitude": -79.35717769196847
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.35717769196847,
+          43.74451653539039
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 284,
+        "Section": "M3L",
+        "BEVs": "26",
+        "PHEVs": "<10",
+        "Centroid_Latitude": 43.73163015607819,
+        "Centroid_Longitude": -79.51485211354384
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.51485211354384,
+          43.73163015607819
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 288,
+        "Section": "M5A",
+        "BEVs": "170",
+        "PHEVs": "58",
+        "Centroid_Latitude": 43.656454869986355,
+        "Centroid_Longitude": -79.36215955426822
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.36215955426822,
+          43.656454869986355
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 289,
+        "Section": "M5B",
+        "BEVs": "29",
+        "PHEVs": "17",
+        "Centroid_Latitude": 43.6576225142205,
+        "Centroid_Longitude": -79.37785127945604
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.37785127945604,
+          43.6576225142205
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 295,
+        "Section": "M5M",
+        "BEVs": "254",
+        "PHEVs": "109",
+        "Centroid_Latitude": 43.73374728709158,
+        "Centroid_Longitude": -79.41733666464208
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.41733666464208,
+          43.73374728709158
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 304,
+        "Section": "L4W",
+        "BEVs": "150",
+        "PHEVs": "76",
+        "Centroid_Latitude": 43.63714995171431,
+        "Centroid_Longitude": -79.6215453710866
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.6215453710866,
+          43.63714995171431
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 307,
+        "Section": "M6H",
+        "BEVs": "86",
+        "PHEVs": "47",
+        "Centroid_Latitude": 43.66531641828653,
+        "Centroid_Longitude": -79.43814801037128
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.43814801037128,
+          43.66531641828653
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 309,
+        "Section": "M6A",
+        "BEVs": "46",
+        "PHEVs": "22",
+        "Centroid_Latitude": 43.72254463761481,
+        "Centroid_Longitude": -79.4502376519566
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4502376519566,
+          43.72254463761481
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 324,
+        "Section": "L4N",
+        "BEVs": "352",
+        "PHEVs": "133",
+        "Centroid_Latitude": 44.361234190909116,
+        "Centroid_Longitude": -79.69121440320735
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.69121440320735,
+          44.361234190909116
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 325,
+        "Section": "L4S",
+        "BEVs": "327",
+        "PHEVs": "121",
+        "Centroid_Latitude": 43.89442344281733,
+        "Centroid_Longitude": -79.4195743565572
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.4195743565572,
+          43.89442344281733
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 332,
+        "Section": "M1C",
+        "BEVs": "178",
+        "PHEVs": "78",
+        "Centroid_Latitude": 43.78760658329318,
+        "Centroid_Longitude": -79.15602388981033
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.15602388981033,
+          43.78760658329318
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 333,
+        "Section": "M1H",
+        "BEVs": "56",
+        "PHEVs": "35",
+        "Centroid_Latitude": 43.766260069177065,
+        "Centroid_Longitude": -79.23891262140899
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.23891262140899,
+          43.766260069177065
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 334,
+        "Section": "M3J",
+        "BEVs": "88",
+        "PHEVs": "28",
+        "Centroid_Latitude": 43.76596766897324,
+        "Centroid_Longitude": -79.48874400048285
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.48874400048285,
+          43.76596766897324
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 336,
+        "Section": "M9R",
+        "BEVs": "50",
+        "PHEVs": "21",
+        "Centroid_Latitude": 43.68783031348646,
+        "Centroid_Longitude": -79.55787423813995
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.55787423813995,
+          43.68783031348646
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 355,
+        "Section": "M3M",
+        "BEVs": "19",
+        "PHEVs": "11",
+        "Centroid_Latitude": 43.7294350191509,
+        "Centroid_Longitude": -79.49402781977827
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.49402781977827,
+          43.7294350191509
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 356,
+        "Section": "M3N",
+        "BEVs": "25",
+        "PHEVs": "13",
+        "Centroid_Latitude": 43.75721345287902,
+        "Centroid_Longitude": -79.52040347422087
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.52040347422087,
+          43.75721345287902
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 395,
+        "Section": "L1Z",
+        "BEVs": "170",
+        "PHEVs": "88",
+        "Centroid_Latitude": 43.878378772305794,
+        "Centroid_Longitude": -79.00683326501643
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.00683326501643,
+          43.878378772305794
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 441,
+        "Section": "M4Y",
+        "BEVs": "76",
+        "PHEVs": "26",
+        "Centroid_Latitude": 43.6664963243225,
+        "Centroid_Longitude": -79.38125000778015
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.38125000778015,
+          43.6664963243225
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 445,
+        "Section": "L6E",
+        "BEVs": "258",
+        "PHEVs": "88",
+        "Centroid_Latitude": 43.900660872598074,
+        "Centroid_Longitude": -79.2664321595954
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.2664321595954,
+          43.900660872598074
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 482,
+        "Section": "L1R",
+        "BEVs": "172",
+        "PHEVs": "61",
+        "Centroid_Latitude": 43.92304241843588,
+        "Centroid_Longitude": -78.94343428148618
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -78.94343428148618,
+          43.92304241843588
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 483,
+        "Section": "L1S",
+        "BEVs": "160",
+        "PHEVs": "86",
+        "Centroid_Latitude": 43.841413323484026,
+        "Centroid_Longitude": -79.02208593839944
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.02208593839944,
+          43.841413323484026
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "PRNAME": "Ontario",
+        "Order": 511,
+        "Section": "L1V",
+        "BEVs": "230",
+        "PHEVs": "92",
+        "Centroid_Latitude": 43.85000385599935,
+        "Centroid_Longitude": -79.13342045364968
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -79.13342045364968,
+          43.85000385599935
+        ]
+      }
+    }
+  ]
+}
