@@ -102,6 +102,7 @@
     <div id="container">
         <div id="sidebar">
             <h3>Modify Mode Choice</h3>
+            <p style="font:14px Arial,sans-serif"><a href="tutorial.html" target="_blank" rel="noreferrer">Watch the dashboard tutorial</a></p>
             <button id="Toggle">Toggle</button>
 
             <label for="driveChange">Parking Cost ($):</label>
@@ -162,6 +163,7 @@
     <script>
         // Declare global variables
         let allData = null;
+        let baselineData = null;
         let scalingParams = null;
         let modelParams = null;
 
@@ -206,6 +208,8 @@
  
         // Apply the utility function
         function utilityFunction(params, scaling, data) {
+            // Always calculate from original inputs; do not rescale previous predictions.
+            data = JSON.parse(JSON.stringify(data));
             const { constant_Drive, parking_cost, beta_time_Transit, beta_cost_Transit, 
                     beta_cost_Carpool, beta_time_Walk, beta_time_Bike } = params;
 
@@ -319,7 +323,7 @@
             // const fs = require('fs');
 
 
-            [allData, scalingParams, modelParams] = await Promise.all([
+            [baselineData, scalingParams, modelParams] = await Promise.all([
                 loadJSON("filtered_postal100_cleaned_final_updated_with_staff.geojson"),
                 loadJSON("scaling_params1.json"),
                 loadJSON("mode_choice_model1.json")
@@ -390,7 +394,7 @@
 
 
             // Apply the utility function
-            allData = utilityFunction(modelParams, scalingParams, allData);
+            allData = utilityFunction(modelParams, scalingParams, baselineData);
 
             // Save the updated GeoJSON file
             // const updatedGeojsonPath = "filtered_postal100_cleaned_final_updated_with_staff.geojson";
@@ -554,7 +558,7 @@
 
             // const selectedValue = document.getElementById('modeRange').value;
             // const predictedModeKey = `Predicted Mode (${selectedValue})`;
-            allData = utilityFunction(modelParams, scalingParams, allData);
+            allData = utilityFunction(modelParams, scalingParams, baselineData);
 
             // Update the Map Source
             map.getSource('borough-boundary').setData(allData);
